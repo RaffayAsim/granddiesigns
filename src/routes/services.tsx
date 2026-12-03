@@ -1,89 +1,91 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import MegaNavbar from "@/components/MegaNavbar";
-import SiteFooter from "@/components/SiteFooter";
-import GlobalCanvasCursor from "@/components/GlobalCanvasCursor";
-import BentoArchitecturalServices from "@/components/BentoArchitecturalServices";
-import SubpageBottomCta from "@/components/SubpageBottomCta";
-import CompanyLogosMarquee from "@/components/CompanyLogosMarquee";
-import SubpageHeroKineticCanvas from "@/components/SubpageHeroKineticCanvas";
+import { LOGOS, WEBSITES } from "@/components/gd/data";
+import { GdPage, SecHead, SubHero, Ticks, Timeline } from "@/components/gd/ui";
+import { ChatPanel, LeadsChartPanel } from "@/components/gd/Panels";
 
 export const Route = createFileRoute("/services")({
   component: ServicesPage,
   head: () => ({
     meta: [
-      { title: "Core Digital Services — Logo Design, Web Dev, Marketing & AI Automation" },
-      {
-        name: "description",
-        content:
-          "Explore our 4 core pillars: bespoke logo design & brand identity, custom website design & dev, performance digital marketing, and autonomous AI automation.",
-      },
+      { title: "Services — Logo Design, Web Dev, Marketing & AI Automation | Grand Designs" },
+      { name: "description", content: "Logo design and brand identity, website design and development, digital marketing, and AI automation from one team." },
     ],
   }),
 });
 
+const ridgecraft = LOGOS.find((l) => l.title === "RidgeCraft Roofing") ?? LOGOS[0];
+const property = WEBSITES[0];
+
 function ServicesPage() {
   return (
-    <div className="relative min-h-screen bg-[#030812] text-white font-sans overflow-x-hidden selection:bg-[#00b4d8] selection:text-white">
-      <GlobalCanvasCursor />
-      <MegaNavbar />
+    <GdPage>
+      <SubHero
+        crumbs={[{ label: "Services" }]}
+        eyebrow="What we do"
+        title="Everything your brand needs to grow online."
+        lede="Four services, one team. Start with one, or let us handle the whole journey from logo to automation."
+        art={{ big: "4", small: "core services" }}
+      />
 
-      <main className="pt-24 md:pt-28">
-        {/* HERO SECTION */}
-        <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden bg-[#030812] py-20 md:py-24 border-b border-[#00b4d8]/20 select-none">
-          {/* 6 Vertical Animated Kinetic Scrolling Columns of Real Logos & Websites */}
-          <SubpageHeroKineticCanvas />
-
-
-          {/* Centered Content */}
-          <div className="relative z-20 max-w-5xl mx-auto px-6 text-center space-y-6">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00b4d8]/10 border border-[#00b4d8]/30 text-[#00b4d8] text-xs font-mono font-bold tracking-widest uppercase shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#00b4d8] animate-ping" />
-              <span>COMPREHENSIVE DIGITAL STUDIO CAPABILITIES</span>
+      <section className="gd-section">
+        <div className="gd-wrap gd-feats">
+          <article className="gd-feat">
+            <div className="gd-feat-media gd-cut-lg logo"><img src={ridgecraft.image} alt={`${ridgecraft.title} logo designed by Grand Designs`} /></div>
+            <div className="gd-feat-body">
+              <span className="gd-eyebrow">Brand identity</span>
+              <h2>Logo Design</h2>
+              <p>Distinctive logo marks, colour and type systems, and complete brand identity packages that make a new business look established.</p>
+              <Ticks items={["Custom vector logo marks", "Colour & typography systems", "Brand guidelines handbook", "Full copyright transfer"]} />
+              <Link to="/logo-design" className="gd-btn gd-btn-navy">Explore logo design <span className="gd-arrow">→</span></Link>
             </div>
+          </article>
 
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-sans font-black tracking-tight text-white leading-[1.08]">
-              Branded, Engineered, Marketed <br />
-              <span className="text-[#00b4d8]">&amp; Automated to Scale.</span>
-            </h1>
-
-            <p className="text-slate-300 text-base md:text-xl font-normal max-w-3xl mx-auto leading-relaxed">
-              We replace fragmented freelancers with an elite, end-to-end digital powerhouse. From vector identity to high-speed web apps, customer acquisition, and 24/7 AI workflow automation.
-            </p>
-
-            <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-              <a
-                href="#catalog"
-                className="bg-[#00b4d8] hover:bg-[#0284c7] text-white px-8 py-3.5 rounded-full font-mono text-xs uppercase font-extrabold tracking-widest transition-all shadow-[0_4px_25px_rgba(0,180,216,0.4)] hover:scale-105"
-              >
-                Browse All 4 Pillars ↓
-              </a>
-              <Link
-                to="/contact"
-                className="px-8 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white font-mono text-xs uppercase font-extrabold tracking-widest transition-all backdrop-blur-md"
-              >
-                Get Custom Quote →
-              </Link>
+          <article className="gd-feat flip">
+            <div className="gd-feat-media gd-cut-lg"><img src={property.image} alt={`${property.title} website`} /></div>
+            <div className="gd-feat-body">
+              <span className="gd-eyebrow">Web design &amp; development</span>
+              <h2>Website Design &amp; Dev</h2>
+              <p>Mobile-first websites and landing pages built for speed, easy to update, and designed to turn visitors into enquiries.</p>
+              <Ticks items={["Responsive UI/UX design", "95+ performance scores", "Easy content management", "E-commerce ready"]} />
+              <Link to="/website-design" className="gd-btn gd-btn-navy">Explore web design <span className="gd-arrow">→</span></Link>
             </div>
-          </div>
-        </section>
+          </article>
 
-        {/* LOGO MARQUEE */}
-        <CompanyLogosMarquee />
+          <article className="gd-feat">
+            <div className="gd-feat-media gd-cut-lg gd-panel"><LeadsChartPanel /></div>
+            <div className="gd-feat-body">
+              <span className="gd-eyebrow">Growth</span>
+              <h2>Digital Marketing</h2>
+              <p>SEO and paid campaigns on Google and Meta, with dashboards that show leads and revenue, not just clicks.</p>
+              <Ticks items={["Technical SEO audits", "Google & Meta ads", "Conversion tracking", "Weekly ROI reports"]} />
+              <Link to="/marketing" className="gd-btn gd-btn-navy">Explore marketing <span className="gd-arrow">→</span></Link>
+            </div>
+          </article>
 
-        {/* BENTO ARCHITECTURAL SERVICES GRID (UPDATED TO 4 PILLARS) */}
-        <div id="catalog">
-          <BentoArchitecturalServices />
+          <article className="gd-feat flip">
+            <div className="gd-feat-media gd-cut-lg gd-panel"><ChatPanel /></div>
+            <div className="gd-feat-body">
+              <span className="gd-eyebrow">Automation</span>
+              <h2>AI Automation</h2>
+              <p>AI assistants and CRM workflows that answer enquiries in seconds, qualify leads, and book calls while your team sleeps.</p>
+              <Ticks items={["Custom AI agents & chatbots", "CRM & pipeline automation", "Automated onboarding", "24/7 lead response"]} />
+              <Link to="/ai-automation" className="gd-btn gd-btn-navy">Explore AI automation <span className="gd-arrow">→</span></Link>
+            </div>
+          </article>
         </div>
+      </section>
 
-        {/* BOTTOM CTA SECTION */}
-        <SubpageBottomCta
-          badge="LIMITED-TIME 50% LAUNCH INCENTIVE"
-          title="Transform Your Entire Digital Footprint"
-          description="Speak with our strategy directors today. We'll design a comprehensive proposal covering your branding, custom web application, marketing, and automation stack."
-        />
-      </main>
-
-      <SiteFooter />
-    </div>
+      <section className="gd-section gd-tint" id="process">
+        <div className="gd-wrap">
+          <SecHead
+            eyebrow="How we work"
+            title="Four phases from"
+            accent="brief to launch."
+            text="Every project follows the same process, with a demo at each milestone so you always know where things stand."
+          />
+          <Timeline />
+        </div>
+      </section>
+    </GdPage>
   );
 }
