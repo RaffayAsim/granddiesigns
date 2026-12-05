@@ -1,13 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GdPage, PricingSwitch, SubHero } from "@/components/gd/ui";
+import { PACKAGES } from "@/components/gd/data";
+import { seo } from "@/components/gd/seo";
 
 export const Route = createFileRoute("/packages")({
   component: PackagesPage,
-  head: () => ({
-    meta: [
-      { title: "Pricing & Packages — Logo, Website & E-commerce | Grand Designs" },
-      { name: "description", content: "Fixed-price packages for logo design, websites, and e-commerce stores. One-time payment, full ownership, and a money-back guarantee." },
-    ],
+  head: () => seo({
+    title: "Logo, Website & E-commerce Design Pricing | Packages from $99 | Grand Designs",
+    description: "Fixed-price packages: logo design from $99, websites from $299, and e-commerce stores from $459. One-time payment, full ownership, no monthly fees, money-back guarantee.",
+    path: "/packages",
+    breadcrumbs: [{ name: "Pricing", path: "/packages" }],
+    jsonLd: [{
+      "@context": "https://schema.org",
+      "@type": "OfferCatalog",
+      name: "Grand Designs packages",
+      itemListElement: [...PACKAGES.logo, ...PACKAGES.website, ...PACKAGES.ecommerce].map((p) => ({
+        "@type": "Offer", name: p.name, description: p.sub, price: p.price.replace(/[^0-9.]/g, ""), priceCurrency: "USD",
+      })),
+    }],
   }),
 });
 

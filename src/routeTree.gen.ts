@@ -21,6 +21,7 @@ import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
+import { Route as RoyaltyPolicyRouteImport } from './routes/royalty-policy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WebsiteDesignRouteImport } from './routes/website-design'
@@ -86,6 +87,11 @@ const RefundPolicyRoute = RefundPolicyRouteImport.update({
   path: '/refund-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoyaltyPolicyRoute = RoyaltyPolicyRouteImport.update({
+  id: '/royalty-policy',
+  path: '/royalty-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -120,6 +126,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/refund-policy': typeof RefundPolicyRoute
+  '/royalty-policy': typeof RoyaltyPolicyRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/website-design': typeof WebsiteDesignRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/refund-policy': typeof RefundPolicyRoute
+  '/royalty-policy': typeof RoyaltyPolicyRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/website-design': typeof WebsiteDesignRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/refund-policy': typeof RefundPolicyRoute
+  '/royalty-policy': typeof RoyaltyPolicyRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/website-design': typeof WebsiteDesignRoute
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/process'
     | '/refund-policy'
+    | '/royalty-policy'
     | '/services'
     | '/terms'
     | '/website-design'
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/process'
     | '/refund-policy'
+    | '/royalty-policy'
     | '/services'
     | '/terms'
     | '/website-design'
@@ -213,6 +224,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/process'
     | '/refund-policy'
+    | '/royalty-policy'
     | '/services'
     | '/terms'
     | '/website-design'
@@ -232,6 +244,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ProcessRoute: typeof ProcessRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
+  RoyaltyPolicyRoute: typeof RoyaltyPolicyRoute
   ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
   WebsiteDesignRoute: typeof WebsiteDesignRoute
@@ -324,6 +337,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RefundPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/royalty-policy': {
+      id: '/royalty-policy'
+      path: '/royalty-policy'
+      fullPath: '/royalty-policy'
+      preLoaderRoute: typeof RoyaltyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -368,6 +388,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ProcessRoute: ProcessRoute,
   RefundPolicyRoute: RefundPolicyRoute,
+  RoyaltyPolicyRoute: RoyaltyPolicyRoute,
   ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,
   WebsiteDesignRoute: WebsiteDesignRoute,

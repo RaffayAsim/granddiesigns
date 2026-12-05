@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import LeadForm from "@/components/gd/LeadForm";
 import { GdPage, SubHero } from "@/components/gd/ui";
+import { seo } from "@/components/gd/seo";
 
 type ContactSearch = { package?: string };
 
@@ -9,11 +10,11 @@ export const Route = createFileRoute("/contact")({
   validateSearch: (search: Record<string, unknown>): ContactSearch => ({
     package: typeof search.package === "string" && search.package ? search.package.slice(0, 80) : undefined,
   }),
-  head: () => ({
-    meta: [
-      { title: "Contact — Start a Project | Grand Designs" },
-      { name: "description", content: "Tell us about your project. We reply within one business day with a plan and a fixed price." },
-    ],
+  head: () => seo({
+    title: "Contact Grand Designs | Get a Free Quote for Your Logo or Website",
+    description: "Tell us about your logo, website, marketing, or AI automation project. We reply within one business day with a plan and a fixed-price quote.",
+    path: "/contact",
+    breadcrumbs: [{ name: "Contact", path: "/contact" }],
   }),
 });
 

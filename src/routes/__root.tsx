@@ -3,13 +3,12 @@ import {
   Outlet,
   Link,
   createRootRouteWithContext,
+  type ErrorComponentProps,
   useRouter,
   HeadContent,
-  Scripts,
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
-
-import appCss from "../styles.css?url";
+import { ORGANIZATION_LD } from "@/components/gd/seo";
 
 function NotFoundComponent() {
   return (
@@ -33,7 +32,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
@@ -69,27 +68,16 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Site-wide defaults. Each route's head() overrides title/description/canonical.
+  // (Stylesheet, fonts, charset, viewport and favicons are set statically in index.html.)
   head: () => ({
     meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Grand Designs — Logo Design, Web Dev, Marketing & AI Automation" },
-      { name: "description", content: "Grand Designs is a full-service digital studio: bespoke vector logo design, high-converting websites, performance digital marketing, and autonomous AI automation." },
+      { title: "Grand Designs | Logo Design, Website Design & AI Automation Agency" },
+      { name: "description", content: "Grand Designs is a creative studio for custom logo design, website design and development, SEO and digital marketing, and AI automation for growing businesses." },
       { name: "author", content: "Grand Designs" },
-      { property: "og:title", content: "Grand Designs — Logo Design, Web Dev, Marketing & AI Automation" },
-      { property: "og:description", content: "Grand Designs is a full-service digital studio: bespoke vector logo design, high-converting websites, performance digital marketing, and autonomous AI automation." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#1E3A8A" },
     ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/logo.avif", type: "image/avif" },
-      { rel: "shortcut icon", href: "/logo.avif", type: "image/avif" },
-      { rel: "apple-touch-icon", href: "/logo.avif" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Montserrat:wght@500;600;700&display=swap" },
-    ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(ORGANIZATION_LD) }],
   }),
 
   shellComponent: RootShell,
@@ -112,6 +100,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
+      <HeadContent />
       <Outlet />
       <GlobalPromoPopup />
     </QueryClientProvider>

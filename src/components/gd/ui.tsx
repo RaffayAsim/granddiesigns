@@ -6,6 +6,7 @@ import {
   FEATURED_REVIEW, PACKAGES, PROCESS, REVIEWS, SERVICES, STATS,
   type Pkg, type PkgCategory, type Review, type ServiceKey, type WorkItem,
 } from "./data";
+import { useGdMotion } from "./motion";
 
 /* ---------- Brand mark ---------- */
 export function GdMark({ className }: { className?: string }) {
@@ -53,8 +54,11 @@ export function HexIcon({ name }: { name: keyof typeof ICON_PATHS | ServiceKey }
 
 /* ---------- Page shell ---------- */
 export function GdPage({ children, band = true }: { children: ReactNode; band?: boolean }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  useGdMotion(rootRef);
   return (
-    <div className="gd">
+    <div className="gd" ref={rootRef}>
+      <div className="gd-progress" aria-hidden="true" />
       <MegaNavbar />
       <div className="gd-nav-space" aria-hidden="true" />
       <main>{children}</main>
@@ -95,15 +99,37 @@ export function Ticks({ items }: { items: string[] }) {
 }
 
 /* ---------- Subpage hero ---------- */
+/** 3D hexagonal prism with orbit rings; tilts toward the cursor (see motion.ts). */
 export function HexArt({ big, small }: { big: string; small: string }) {
   return (
-    <div className="gd-hexart" aria-hidden="true">
-      <svg viewBox="0 0 200 200">
-        <g className="gd-spin s1"><path d="M100 8 L180 54 L180 146 L100 192 L20 146 L20 54 Z" fill="none" stroke="#00B4D8" strokeWidth="2" /></g>
-        <g className="gd-spin s2"><path d="M100 30 L161 65 L161 135 L100 170 L39 135 L39 65 Z" fill="none" stroke="#6D8CFF" strokeWidth="1.2" strokeDasharray="6 6" /></g>
-        <g className="gd-spin s3"><path d="M100 50 L143 75 L143 125 L100 150 L57 125 L57 75 Z" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.35)" strokeWidth="1" /></g>
-      </svg>
-      <div className="center"><strong>{big}</strong><span>{small}</span></div>
+    <div className="gd-prism-scene" data-px="0.12">
+      <div className="gd-prism-tilt" aria-hidden="true">
+        <div className="gd-orbit o2"><i /></div>
+        <div className="gd-prism-float">
+          <div className="gd-prism">
+            {[0, 1, 2, 3, 4, 5].map((i) => <span key={i} className="f" style={{ ["--i" as string]: i }} />)}
+            <span className="cap top" />
+            <span className="cap bot" />
+          </div>
+        </div>
+        <div className="gd-orbit o1"><i /></div>
+      </div>
+      <div className="gd-prism-label"><strong>{big}</strong><span>{small}</span></div>
+    </div>
+  );
+}
+
+const RIBBON_A = ["Logo design", "Brand identity", "Website design", "Web development", "E-commerce stores", "SEO"];
+const RIBBON_B = ["Google Ads", "Meta Ads", "AI chatbots", "CRM automation", "Landing pages", "Conversion optimisation"];
+/** Two crossing, scrolling ribbons of services (home page). */
+export function Ribbons() {
+  const row = (items: string[]) => [...items, ...items].map((t, i) => (
+    <span key={i} style={{ display: "contents" }}><span>{t}</span><i aria-hidden="true" /></span>
+  ));
+  return (
+    <div className="gd-ribbons" aria-label="Services we offer">
+      <div className="gd-ribbon r2" aria-hidden="true"><div className="gd-ribbon-track">{row(RIBBON_B)}</div></div>
+      <div className="gd-ribbon r1"><div className="gd-ribbon-track">{row(RIBBON_A)}</div></div>
     </div>
   );
 }

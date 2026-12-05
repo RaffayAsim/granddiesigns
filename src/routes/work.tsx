@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import WorkMasonry from "@/components/gd/WorkMasonry";
 import { FeaturedQuote, GdPage, ReviewRow, SubHero } from "@/components/gd/ui";
+import { seo } from "@/components/gd/seo";
 
 export const Route = createFileRoute("/work")({
   component: WorkPage,
-  head: () => ({
-    meta: [
-      { title: "Our Work — Logo & Website Portfolio | Grand Designs" },
-      { name: "description", content: "Logos and websites we've designed for roofers, cleaners, accountants, restaurants, property managers, and authors." },
-    ],
+  head: () => seo({
+    title: "Portfolio: Logo Design & Website Design Examples | Grand Designs",
+    description: "Browse logo design and website design examples for roofing companies, cleaning services, accountants, restaurants, property managers, and authors.",
+    path: "/work",
+    breadcrumbs: [{ name: "Work", path: "/work" }],
   }),
 });
 
@@ -18,8 +19,8 @@ function WorkPage() {
       <SubHero
         crumbs={[{ label: "Work" }]}
         eyebrow="Portfolio"
-        title="Brands and websites we've launched."
-        lede="Roofers, cleaners, accountants, restaurants, and authors. Filter by type, then click any project for a closer look."
+        title="Logo and website design portfolio."
+        lede="Brands and websites we've launched for roofers, cleaners, accountants, restaurants, property managers, and authors. Filter by type, then click any project for a closer look."
         art={{ big: "500+", small: "projects launched" }}
       />
 

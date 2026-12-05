@@ -4,23 +4,23 @@ import Hero3D from "@/components/gd/Hero3D";
 import PortfolioRing from "@/components/gd/PortfolioRing";
 import SplitCta from "@/components/gd/SplitCta";
 import { HOME_FAQS } from "@/components/gd/data";
-import { Faq, FeaturedQuote, GdPage, ReviewRow, SecHead, ServiceRows, StatsCard } from "@/components/gd/ui";
+import { Faq, FeaturedQuote, GdPage, ReviewRow, Ribbons, SecHead, ServiceRows, StatsCard } from "@/components/gd/ui";
+import { faqLd, seo, SITE_NAME, SITE_URL } from "@/components/gd/seo";
 
 export const Route = createFileRoute("/")({
   component: Index,
-  head: () => ({
-    meta: [
-      { title: "Grand Designs — Logo Design, Web Dev, Marketing & AI Automation" },
-      { name: "description", content: "Grand Designs is an end-to-end digital studio: custom logo design, high-converting website development, digital marketing, and intelligent AI automation." },
-      { property: "og:title", content: "Grand Designs — Logo Design, Web Dev, Marketing & AI Automation" },
-      { property: "og:description", content: "Grand Designs — Custom logo design, website development, digital marketing campaigns, and AI workflow automation." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+  head: () => seo({
+    title: "Logo Design, Website Design & AI Automation Agency | Grand Designs",
+    description: "Grand Designs is a creative studio for custom logo design, website design and development, SEO and digital marketing, and AI automation. Fixed prices from $99.",
+    path: "/",
+    jsonLd: [
+      { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+      faqLd(HOME_FAQS),
     ],
   }),
 });
 
-const ROTATING = ["iconic brands.", "high-converting websites.", "growth campaigns.", "smart automation."];
+const ROTATING = ["iconic logo designs.", "high-converting websites.", "measurable growth.", "smart AI automation."];
 
 function RotatingWord() {
   const [i, setI] = useState(0);
@@ -29,7 +29,7 @@ function RotatingWord() {
     const t = setInterval(() => setI((v) => (v + 1) % ROTATING.length), 2600);
     return () => clearInterval(t);
   }, []);
-  return <span className="gd-rot">{ROTATING[i]}</span>;
+  return <span className="gd-rot" key={i}>{ROTATING[i]}</span>;
 }
 
 function Index() {
@@ -38,10 +38,10 @@ function Index() {
       {/* 1. HERO */}
       <section className="gd-navband gd-hero">
         <div className="gd-wrap gd-hero-grid">
-          <div>
-            <span className="gd-eyebrow">Digital &amp; creative studio</span>
+          <div className="gd-hero-copy">
+            <span className="gd-eyebrow">Logo design · Web design · Marketing · AI automation</span>
             <h1>Transform your vision into <RotatingWord /></h1>
-            <p className="gd-lede">Logo design, website design and development, digital marketing, and AI automation, built to help your business grow.</p>
+            <p className="gd-lede">Grand Designs is a digital and creative studio. We design custom logos and brand identities, build fast websites and online stores, run SEO and ad campaigns, and set up AI automation that helps small businesses grow.</p>
             <div className="gd-actions">
               <Link to="/contact" className="gd-btn gd-btn-cyan">Get a free quote <span className="gd-arrow">→</span></Link>
               <Link to="/work" className="gd-btn gd-btn-ghost">See our work</Link>
@@ -62,10 +62,10 @@ function Index() {
       <section className="gd-section gd-after-overlap" id="services">
         <div className="gd-wrap">
           <SecHead
-            eyebrow="What we do"
-            title="Four services."
+            eyebrow="Our services"
+            title="Branding, web design, marketing and AI."
             accent="One studio behind your growth."
-            text="From the first sketch of your logo to the automation that answers leads at 2am, one team handles all of it."
+            text="From the first sketch of your logo to the website, the ad campaign, and the AI assistant that answers leads at 2am, one team handles all of it."
           />
           <ServiceRows />
           <div className="gd-foot-row">
@@ -75,14 +75,16 @@ function Index() {
         </div>
       </section>
 
+      <Ribbons />
+
       {/* 4. SELECTED WORK */}
       <section className="gd-section gd-work-bg" id="work">
         <div className="gd-wrap">
           <SecHead
             eyebrow="Selected work"
-            title="Brands and websites built to"
-            accent="stand out."
-            text="Real projects for real businesses: roofers, cleaners, accountants, restaurants, and authors."
+            title="Logo and website design"
+            accent="built to stand out."
+            text="Real projects for real businesses: roofing companies, cleaning services, accountants, restaurants, property managers, and authors."
           />
           <PortfolioRing />
           <div className="gd-foot-row">

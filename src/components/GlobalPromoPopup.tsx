@@ -19,8 +19,18 @@ export default function GlobalPromoPopup() {
   const [phone, setPhone] = useState("");
   const [service, setService] = useState(SERVICES[0]);
 
+  // Show once per visit (browser session), not on every page load.
   useEffect(() => {
-    const timer = setTimeout(() => setIsOpen(true), 1200);
+    const KEY = "gd-promo-seen";
+    try {
+      if (sessionStorage.getItem(KEY)) return;
+    } catch {
+      /* storage blocked: fall through and show once for this page load */
+    }
+    const timer = setTimeout(() => {
+      setIsOpen(true);
+      try { sessionStorage.setItem(KEY, "1"); } catch { /* ignore */ }
+    }, 1200);
     return () => clearTimeout(timer);
   }, []);
 

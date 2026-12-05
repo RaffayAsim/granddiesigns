@@ -10,7 +10,7 @@ export default function SiteFooter() {
         <div className="gd-footer-cols">
           <div>
             <BrandLockup />
-            <p className="about">Logo design, websites, digital marketing, and AI automation for growing businesses. Houston HQ &amp; global desks.</p>
+            <p className="about">Custom logo design, website design and development, digital marketing, and AI automation for growing businesses.</p>
           </div>
           <div>
             <h4>Services</h4>
@@ -36,6 +36,7 @@ export default function SiteFooter() {
               <li><Link to="/terms">Terms of service</Link></li>
               <li><Link to="/refund-policy">Refund policy</Link></li>
               <li><Link to="/nda">NDA</Link></li>
+              <li><Link to="/royalty-policy">Royalty &amp; ownership</Link></li>
             </ul>
           </div>
         </div>

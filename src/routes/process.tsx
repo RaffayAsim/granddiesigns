@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import SplitCta from "@/components/gd/SplitCta";
 import { GdPage, SecHead, SubHero, Timeline } from "@/components/gd/ui";
+import { seo } from "@/components/gd/seo";
 
 export const Route = createFileRoute("/process")({
   component: ProcessPage,
-  head: () => ({
-    meta: [
-      { title: "Our Process — 4 Phases from Brief to Launch | Grand Designs" },
-      { name: "description", content: "Discovery, design, build, and launch: how Grand Designs delivers brands, websites, and automation with a demo at every milestone." },
-    ],
+  head: () => seo({
+    title: "Our Branding & Web Design Process: Brief to Launch | Grand Designs",
+    description: "Discovery, design, development, and launch: how Grand Designs delivers logos, websites, and automation in four clear phases with a demo at every milestone.",
+    path: "/process",
+    breadcrumbs: [{ name: "Our process", path: "/process" }],
   }),
 });
 

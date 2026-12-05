@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LOGOS } from "@/components/gd/data";
 import { Gallery, GdPage, HexIcon, SecHead, StatsCard, SubHero, Ticks } from "@/components/gd/ui";
+import { seo } from "@/components/gd/seo";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
-  head: () => ({
-    meta: [
-      { title: "About Us — Our Story & Principles | Grand Designs" },
-      { name: "description", content: "Grand Designs is a digital and creative studio in Houston building brands, websites, marketing, and AI automation for growing businesses." },
-    ],
+  head: () => seo({
+    title: "About Grand Designs | Digital & Creative Studio for Growing Businesses",
+    description: "Meet Grand Designs: brand designers, web developers, marketers, and automation specialists building logos, websites, campaigns, and AI systems for small businesses.",
+    path: "/about",
+    breadcrumbs: [{ name: "About", path: "/about" }],
   }),
 });
 
@@ -37,7 +38,7 @@ function AboutPage() {
 
       <section className="gd-section gd-after-overlap">
         <div className="gd-wrap">
-          <SecHead eyebrow="What we believe" title="Four principles behind" accent="every project." text="Houston HQ and global desks, one standard of work." />
+          <SecHead eyebrow="What we believe" title="Four principles behind" accent="every project." text="Whether it's a $99 logo or a full brand, website, and automation build, every project gets the same standard of work." />
           <div className="gd-values">
             {VALUES.map((v) => (
               <div className="gd-dcard" key={v.title}>

@@ -2,14 +2,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { LOGOS, WEBSITES } from "@/components/gd/data";
 import { GdPage, SecHead, SubHero, Ticks, Timeline } from "@/components/gd/ui";
 import { ChatPanel, LeadsChartPanel } from "@/components/gd/Panels";
+import { seo } from "@/components/gd/seo";
 
 export const Route = createFileRoute("/services")({
   component: ServicesPage,
-  head: () => ({
-    meta: [
-      { title: "Services — Logo Design, Web Dev, Marketing & AI Automation | Grand Designs" },
-      { name: "description", content: "Logo design and brand identity, website design and development, digital marketing, and AI automation from one team." },
-    ],
+  head: () => seo({
+    title: "Branding, Website Design, Digital Marketing & AI Automation Services | Grand Designs",
+    description: "Explore our services: custom logo design and brand identity, website design and development, SEO and paid ads, and AI automation. One team, fixed prices, full ownership.",
+    path: "/services",
+    breadcrumbs: [{ name: "Services", path: "/services" }],
   }),
 });
 
@@ -21,9 +22,9 @@ function ServicesPage() {
     <GdPage>
       <SubHero
         crumbs={[{ label: "Services" }]}
-        eyebrow="What we do"
+        eyebrow="Our services"
         title="Everything your brand needs to grow online."
-        lede="Four services, one team. Start with one, or let us handle the whole journey from logo to automation."
+        lede="Logo design, website design and development, digital marketing, and AI automation from one team. Start with one service, or let us handle the whole journey from logo to launch."
         art={{ big: "4", small: "core services" }}
       />
 

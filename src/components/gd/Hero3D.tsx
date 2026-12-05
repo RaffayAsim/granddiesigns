@@ -135,12 +135,14 @@ export default function Hero3D() {
       const dust = new THREE.Points(pg, pm);
       scene.add(dust);
 
+      let baseZ = 28, sy = 0;
       const resize = () => {
         const w = host.clientWidth, h = host.clientHeight;
         if (!w || !h) return;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
-        camera.position.z = (w < 520 ? 33 : 28) * Math.max(1, (0.9 * h) / w);
+        baseZ = (w < 520 ? 33 : 28) * Math.max(1, (0.9 * h) / w);
+        camera.position.z = baseZ;
         camera.updateProjectionMatrix();
       };
       resize();
@@ -179,7 +181,13 @@ export default function Hero3D() {
         mx += (tx - mx) * 0.05;
         my += (ty - my) * 0.05;
         if (!reduce) {
-          mark.rotation.y = Math.sin(t * 0.55) * 0.42 + mx * 0.4;
+          // Scroll-linked: the mark spins further and the scene pulls back as the page scrolls.
+          const sp = Math.min(window.scrollY / 700, 1);
+          sy += (sp - sy) * 0.08;
+          camera.position.z = baseZ * (1 + sy * 0.35);
+          orbit.position.y = -sy * 2;
+          mark.rotation.z = sy * 0.25;
+          mark.rotation.y = Math.sin(t * 0.55) * 0.42 + mx * 0.4 + sy * Math.PI;
           mark.rotation.x = Math.cos(t * 0.4) * 0.08 + my * 0.22;
           mark.position.y = Math.sin(t * 0.9) * 0.25;
           orbit.rotation.y = t * 0.18;

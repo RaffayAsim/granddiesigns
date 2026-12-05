@@ -55,10 +55,10 @@ export const WEBSITES = WORK.filter((w) => w.type === "website");
 export type ServiceKey = "logo" | "web" | "marketing" | "ai";
 export type ServiceRoute = "/logo-design" | "/website-design" | "/marketing" | "/ai-automation";
 export const SERVICES: { key: ServiceKey; title: string; sub: string; desc: string; to: ServiceRoute }[] = [
-  { key: "logo", title: "Logo Design", sub: "Brand identity & systems", desc: "Distinctive logo marks, typography and colour systems, and complete brand identity packages.", to: "/logo-design" },
-  { key: "web", title: "Website Design & Dev", sub: "Fast, modern websites", desc: "Mobile-first websites and landing pages built for speed and designed to turn visitors into customers.", to: "/website-design" },
-  { key: "marketing", title: "Digital Marketing", sub: "SEO, Google & Meta ads", desc: "Campaigns that capture buyer intent, lift your search rankings, and report revenue you can measure.", to: "/marketing" },
-  { key: "ai", title: "AI Automation", sub: "Agents & workflows", desc: "AI agents and CRM automations that qualify leads, book calls, and remove hours of manual work each week.", to: "/ai-automation" },
+  { key: "logo", title: "Logo Design", sub: "Brand identity & systems", desc: "Custom logo design and complete brand identity packages: vector files, colour palettes, typography, and brand guidelines.", to: "/logo-design" },
+  { key: "web", title: "Website Design & Dev", sub: "Websites & online stores", desc: "Custom, mobile-first website design and development, landing pages, and e-commerce stores built to rank and convert.", to: "/website-design" },
+  { key: "marketing", title: "Digital Marketing", sub: "SEO, Google & Meta ads", desc: "SEO, Google Ads, and Meta Ads campaigns that bring in qualified leads, with reporting tied to real revenue.", to: "/marketing" },
+  { key: "ai", title: "AI Automation", sub: "Chatbots & workflows", desc: "AI chatbots, voice agents, and CRM automation that answer leads 24/7, book calls, and cut hours of manual work.", to: "/ai-automation" },
 ];
 
 export const STATS = [
@@ -88,10 +88,12 @@ export const REVIEWS: Review[] = [
 ];
 
 export const HOME_FAQS = [
-  { q: "What's included with the logo design package?", a: "Vector source files (.AI, .SVG, .EPS), web and print formats (PNG, JPG, WebP), monochrome versions, colour palettes in HEX, RGB and CMYK, typography pairings, and a brand guidelines handbook." },
-  { q: "How long does a website project take?", a: "Marketing websites and landing pages typically launch in 2 to 4 weeks. Larger web apps with database integrations take 4 to 8 weeks, with staging previews at every milestone." },
-  { q: "How do your marketing and SEO campaigns work?", a: "We run technical SEO audits, keyword optimisation, and paid campaigns on Google and Meta. You get weekly dashboards showing conversions and return on ad spend." },
-  { q: "How can AI automation help my business?", a: "We connect your website, CRM, inbox, and databases. AI agents answer inquiries 24/7, sort leads, and onboard new clients automatically." },
+  { q: "How much does a custom logo design cost?", a: "Our logo design packages start at $99 for 2 concepts, $249 for the Startup Logo Pack with 5 concepts and unlimited revisions, and $499 for a full brand identity with guidelines. Every package is a one-time fee with full ownership." },
+  { q: "How much does a website cost?", a: "Website packages start at $299 for a 1–3 page site, $699 for a 5–8 page professional website, and $1,499 for a fully custom design. E-commerce stores start at $799. There are no monthly or hidden fees." },
+  { q: "How long does it take to design and build a website?", a: "Most small business websites and landing pages launch in 2 to 4 weeks. Larger sites, online stores, and web apps take 4 to 8 weeks, with preview links at every milestone." },
+  { q: "What's included with a logo design package?", a: "Vector source files (.AI, .SVG, .EPS), web and print formats (PNG, JPG, WebP), monochrome versions, colour palettes in HEX, RGB and CMYK, typography pairings, and, in the Professional package, a brand guidelines handbook." },
+  { q: "Do you offer SEO and digital marketing?", a: "Yes. We run technical SEO, local SEO, Google Ads, and Meta Ads campaigns, with live dashboards showing leads, cost per lead, and return on ad spend." },
+  { q: "How can AI automation help a small business?", a: "AI chatbots and automations answer website inquiries 24/7, qualify leads, book appointments into your calendar, and update your CRM, so your team spends less time on repetitive work." },
 ];
 
 export type PkgCategory = "logo" | "website" | "ecommerce";
